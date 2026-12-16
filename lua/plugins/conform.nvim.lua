@@ -35,16 +35,19 @@ return {
     },
     format_after_save = { async = true }
   },
-  config = function()
-    require("conform").setup({
-      format_on_save = function(bufnr)
-        -- Disable with a global or buffer-local variable
-        if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
-          return
-        end
-        return { timeout_ms = 500, lsp_format = "fallback" }
-      end,
-    })
+  config = function(_, opts)
+    opts.format_on_save = function(bufnr)
+      -- Disable with a global or buffer-local variable
+      if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+        return
+      end
+      return { timeout_ms = 500, lsp_format = "fallback" }
+    end
+    -- format_on_save (above) already covers every save; format_after_save
+    -- would fire a second, redundant formatting pass on top of it.
+    opts.format_after_save = nil
+
+    require("conform").setup(opts)
 
     vim.api.nvim_create_user_command("FormatDisable", function(args)
       if args.bang then
