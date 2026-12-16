@@ -34,9 +34,5 @@ return {
     vim.keymap.set('n', '<leader>ft', FzfLua.tabs, { desc = 'find [t]abs' })
     vim.keymap.set('n', '<leader>fg', FzfLua.live_grep, { desc = 'find [g]rep' })
     vim.keymap.set('n', '<leader>fr', FzfLua.resume, { desc = 'find [r]esume previous' })
-
-    -- [] shortcuts to navigate the quickfix list
-    vim.keymap.set("n", "[f", ":cn<CR>", { silent = true })
-    vim.keymap.set("n", "]f", ":cp<CR>", { silent = true })
   end
 }
